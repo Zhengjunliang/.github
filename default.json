@@ -1,13 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "The account's shared Renovate preset: one run a month, minor and patch updates in one pull request and every breaking update in its own, action pins as SHAs, a monthly lock file refresh, every version at least seven days old, no automerge, no Dependency Dashboard. No hourly cap on new pull requests: the monthly window is a few hours long, and with the Dashboard off an update the cap pushed to next month would wait where nobody sees it; prConcurrentLimit alone bounds the noise.",
+  "description": "The account's shared Renovate preset: one run a month, minor and patch updates in one pull request and every breaking update in its own, action pins as SHAs, a monthly lock file refresh, every version at least seven days old, no automerge, no Dependency Dashboard. The window is the whole first day of the month, not the four hours of schedule:monthly: Mend's hosted app looks at a quiet repository once a day, at an hour nobody chooses, and those four hours can pass without a visit. No hourly cap on new pull requests: that day may bring one visit alone, and with the Dashboard off an update the cap pushed to next month would wait where nobody sees it; prConcurrentLimit alone bounds the noise.",
   "extends": [
     "config:recommended",
     ":semanticCommits",
-    "schedule:monthly",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
   "timezone": "Europe/Rome",
+  "schedule": ["* * 1 * *"],
   "labels": ["dependencies"],
   "dependencyDashboard": false,
   "prConcurrentLimit": 5,
@@ -17,7 +17,7 @@
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-3 1 * *"]
+    "schedule": ["* * 1 * *"]
   },
   "packageRules": [
     {
